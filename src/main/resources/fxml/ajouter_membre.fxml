@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.theatreclub.controllers.MembreController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="400"
+      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 40;">
+
+    <Label text="Ajouter un membre"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+    <TextField fx:id="nomField" promptText="Nom"
+               prefWidth="300"
+               style="
+                   -fx-background-radius: 15;
+                   -fx-border-radius: 15;
+                   -fx-padding: 12;
+                   -fx-background-color: rgba(255,255,255,0.9);
+                   -fx-border-color: #ffffff40;
+                   -fx-border-width: 1;
+               "/>
+
+    <TextField fx:id="roleField" promptText="Rôle"
+               prefWidth="300"
+               style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-padding: 12; -fx-background-color: rgba(255,255,255,0.9); -fx-border-color: #ffffff40; -fx-border-width: 1;"/>
+
+    <TextField fx:id="telephoneField" promptText="Téléphone"
+               prefWidth="300"
+               style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-padding: 12; -fx-background-color: rgba(255,255,255,0.9); -fx-border-color: #ffffff40; -fx-border-width: 1;"/>
+
+    <TextField fx:id="emailField" promptText="Email"
+               prefWidth="300"
+               style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-padding: 12; -fx-background-color: rgba(255,255,255,0.9); -fx-border-color: #ffffff40; -fx-border-width: 1;"/>
+
+    <Button text="Ajouter"
+            prefWidth="300"
+            style="
+                -fx-background-color: #4dabf7;
+                -fx-text-fill: white;
+                -fx-font-size: 16px;
+                -fx-background-radius: 15;
+                -fx-padding: 12;
+                -fx-cursor: hand;
+                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
+            "
+            onAction="#onAjouterMembre"/>
+
+    <Button text="Retour à l'accueil"
+            prefWidth="300"
+            style="
+                -fx-background-color: #ff6b6b;
+                -fx-text-fill: white;
+                -fx-font-size: 16px;
+                -fx-background-radius: 15;
+                -fx-padding: 12;
+                -fx-cursor: hand;
+                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
+            "
+            onAction="#retourHome"/>
+
+    <Label fx:id="messageLabel"
+           style="-fx-text-fill: #ff6b6b; -fx-font-size: 12px;"/>
+
+</VBox>

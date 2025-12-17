@@ -1,0 +1,51 @@
+/* ===== HOME PAGE STYLE ===== */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: linear-gradient(to bottom right, #eef2f7, #dce3ec);
+}
+
+/* Titre Bienvenue */
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Carte centrale */
+.card {
+    -fx-background-color: white;
+    -fx-padding: 25;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 5);
+}
+
+/* Boutons principaux */
+.home-btn {
+    -fx-pref-width: 240;
+    -fx-pref-height: 50;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.home-btn:hover {
+    -fx-background-color: #2980b9;
+    -fx-cursor: hand;
+}
+
+/* Bouton Déconnexion */
+.logout-btn {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 8 22;
+    -fx-background-radius: 8;
+}
+
+.logout-btn:hover {
+    -fx-background-color: #c0392b;
+    -fx-cursor: hand;
+}
