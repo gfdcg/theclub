@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.theatreclub.controllers.EventController"
+      alignment="TOP_CENTER"
+      spacing="15"
+      prefWidth="900"
+      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 30;">
+
+    <Label text="Gestion des événements"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+    <!-- Message -->
+    <Label fx:id="messageLabel"
+           text=""
+           style="-fx-text-fill: white; -fx-font-size: 14px;" />
+
+    <!-- Form -->
+    <VBox spacing="10" prefWidth="850"
+          style="-fx-background-color: rgba(255,255,255,0.10); -fx-background-radius: 15; -fx-padding: 15;">
+        <GridPane hgap="10" vgap="10">
+            <Label text="Titre :" style="-fx-text-fill: white;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="titleField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Date :" style="-fx-text-fill: white;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="datePicker" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Heure (HH:MM) :" style="-fx-text-fill: white;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="timeField" promptText="20:30" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Lieu :" style="-fx-text-fill: white;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="venueCombo" prefWidth="260" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Prix :" style="-fx-text-fill: white;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="priceField" promptText="0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Ajouter" onAction="#onAdd"
+                    style="-fx-background-color: #4dabf7; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+            <Button text="Modifier" onAction="#onUpdate"
+                    style="-fx-background-color: #ffa94d; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+            <Button text="Supprimer" onAction="#onDelete"
+                    style="-fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+            <Button text="Actualiser" onAction="#onRefresh"
+                    style="-fx-background-color: #a9a9a9; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+            <Region HBox.hgrow="ALWAYS"/>
+
+        </HBox>
+    </VBox>
+
+    <!-- Table -->
+    <TableView fx:id="eventTable" prefWidth="850" prefHeight="350"
+               style="-fx-background-radius: 15; -fx-border-radius: 15;
+                      -fx-border-color: #ffffff40; -fx-border-width: 1;
+                      -fx-background-color: rgba(255,255,255,0.9);">
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colTitle" text="Titre" prefWidth="260"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+            <TableColumn fx:id="colTime" text="Heure" prefWidth="100"/>
+            <TableColumn fx:id="colVenue" text="Lieu" prefWidth="200"/>
+            <TableColumn fx:id="colPrice" text="Prix" prefWidth="80"/>
+        </columns>
+    </TableView>
+    <Button text="Retour"
+            prefWidth="300"
+            onAction="#retourHome"
+            style="-fx-background-color:#ff6b6b;-fx-text-fill:white;-fx-font-size:16;-fx-background-radius:15;-fx-padding:12;"/>
+</VBox>

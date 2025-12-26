@@ -21,24 +21,32 @@ public class SceneManager {
         loadScene("home.fxml");
     }
 
-    public static void showAjouterMembre() {
-        loadScene("ajouter_membre.fxml");
-    }
 
-    public static void showListeMembres() {
-        loadScene("liste_membres.fxml");  // ⚠️ PAS ajouter_membre.fxml
+    public static void showMembres() {
+        loadScene("membres_view.fxml");
     }
-
+    public static void showVenues() {
+        loadScene("venues_view.fxml");
+    }
+    public static void showEvents() {
+        loadScene("events_view.fxml");
+    }
+    public static void showReservations() {
+        loadScene("reservations_view.fxml");
+    }
 
     private static void loadScene(String fxml) {
         try {
-            Parent root = FXMLLoader.load(
-                    SceneManager.class.getResource("/fxml/" + fxml)
-            );
+            var url = SceneManager.class.getResource("/fxml/" + fxml);
+            if (url == null) {
+                throw new RuntimeException("FXML introuvable : " + fxml);
+            }
+            Parent root = FXMLLoader.load(url);
             stage.setScene(new Scene(root));
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
 }

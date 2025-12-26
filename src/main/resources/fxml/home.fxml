@@ -3,31 +3,22 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
+<VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.theatreclub.controllers.HomeController"
       alignment="CENTER"
       spacing="25"
       prefWidth="400"
       style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 50;">
 
+
     <Label text="Bienvenue"
-           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);"/>
 
-    <Button text="👥 Members"
-            prefWidth="300"
-            style="
-                -fx-background-color: #4dabf7;
-                -fx-text-fill: white;
-                -fx-font-size: 16px;
-                -fx-background-radius: 15;
-                -fx-padding: 12;
-                -fx-cursor: hand;
-                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
-            "
-            onAction="#showMembres"/>
-
-    <Button text="➕ Ajouter un membre"
-            prefWidth="300"
+    <Button text="👥 Gestion des membres" prefWidth="320"
+            style="-fx-background-color:#4dabf7; -fx-text-fill:white; -fx-font-size:16px;
+                   -fx-background-radius:15; -fx-padding:12; -fx-cursor:hand;"
+            onAction="#openMembers"/>
+    <Button text="📍 Gestion des lieux" prefWidth="300"
             style="
                 -fx-background-color: #ff6b6b;
                 -fx-text-fill: white;
@@ -36,8 +27,30 @@
                 -fx-padding: 12;
                 -fx-cursor: hand;
                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
-            "
-            onAction="#goToAjouterMembre"/>
+            " onAction="#openVenues"/>
+    <Button text="🎭 Gestion des événements"
+            prefWidth="300"
+            style="
+            -fx-background-color: #4dabf7;
+            -fx-text-fill: white;
+            -fx-font-size: 16px;
+            -fx-background-radius: 15;
+            -fx-padding: 12;
+            -fx-cursor: hand;
+            -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
+        "
+            onAction="#openEvents"/>
+    <Button text="🎟 Réservations" prefWidth="300"
+            style="
+                -fx-background-color: #ff6b6b;
+                -fx-text-fill: white;
+                -fx-font-size: 16px;
+                -fx-background-radius: 15;
+                -fx-padding: 12;
+                -fx-cursor: hand;
+                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);"
+
+           onAction="#openReservations"/>
 
     <Button text="Déconnexion"
             prefWidth="300"

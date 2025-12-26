@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.theatreclub.controllers.MembreController"
+      alignment="TOP_CENTER"
+      spacing="18"
+      prefWidth="900"
+      prefHeight="650"
+      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 35;">
+
+    <!-- Titre -->
+    <Label text="Gestion des membres"
+           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+    <!-- Formulaire -->
+    <VBox spacing="12"
+          maxWidth="700"
+          style="-fx-background-color: rgba(255,255,255,0.92);
+                 -fx-background-radius: 18;
+                 -fx-padding: 18;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10,0,0,4);">
+
+        <GridPane hgap="12" vgap="12">
+            <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nomField" promptText="Nom complet"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Rôle :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="roleField" promptText="Ex: Acteur, Média..."
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Téléphone :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="telephoneField" promptText="06..."
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Email :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="emailField" promptText="exemple@mail.com"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <!-- Message -->
+        <Label fx:id="messageLabel"
+               text=""
+               style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+
+        <!-- Boutons CRUD -->
+        <HBox spacing="12" alignment="CENTER">
+            <Button text="➕Ajouter"
+                    prefWidth="150"
+                    style="-fx-background-color: #4dabf7; -fx-text-fill: white; -fx-font-size: 15px;
+                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+                    onAction="#onAjouterMembre"/>
+
+            <Button text="✏Modifier"
+                    prefWidth="150"
+                    style="-fx-background-color: #f59f00; -fx-text-fill: white; -fx-font-size: 15px;
+                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+                    onAction="#onModifierMembre"/>
+
+            <Button text="🗑Supprimer"
+                    prefWidth="150"
+                    style="-fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-size: 15px;
+                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+                    onAction="#onSupprimerMembre"/>
+
+            <Button text="🔄Actualiser"
+                    prefWidth="150"
+                    style="-fx-background-color: #748ffc; -fx-text-fill: white; -fx-font-size: 15px;
+                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+                    onAction="#onRefresh"/>
+        </HBox>
+    </VBox>
+
+    <!-- Table -->
+    <TableView fx:id="tableMembres"
+               prefWidth="820"
+               prefHeight="330"
+               style="-fx-background-radius: 15;
+                      -fx-border-radius: 15;
+                      -fx-border-color: #ffffff40;
+                      -fx-border-width: 1;
+                      -fx-background-color: rgba(255,255,255,0.9);">
+
+        <columns>
+            <TableColumn text="Nom" fx:id="nomCol" prefWidth="200"/>
+            <TableColumn text="Rôle" fx:id="roleCol" prefWidth="170"/>
+            <TableColumn text="Téléphone" fx:id="telCol" prefWidth="170"/>
+            <TableColumn text="Email" fx:id="emailCol" prefWidth="280"/>
+        </columns>
+    </TableView>
+
+    <!-- Retour -->
+    <Button text="Retour"
+            prefWidth="300"
+            style="-fx-background-color: #a9a9a9; -fx-text-fill: white; -fx-font-size: 16px;
+                   -fx-background-radius: 15; -fx-padding: 12; -fx-cursor: hand;
+                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);"
+            onAction="#retourHome"/>
+
+</VBox>

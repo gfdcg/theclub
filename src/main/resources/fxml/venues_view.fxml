@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.theatreclub.controllers.VenueController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="800"
+      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 40;">
+
+    <Label text="Gestion des lieux"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+    <!-- Formulaire (carte blanche) -->
+    <VBox spacing="12"
+          prefWidth="650"
+          style="-fx-background-color: rgba(255,255,255,0.92);
+                 -fx-background-radius: 15;
+                 -fx-border-radius: 15;
+                 -fx-border-color: #ffffff40;
+                 -fx-border-width: 1;
+                 -fx-padding: 20;">
+
+        <GridPane hgap="12" vgap="12">
+            <Label text="Nom:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="420"/>
+
+            <Label text="Adresse:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="addressField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Capacité:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="capacityField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Ajouter" onAction="#onAdd"
+                    style="-fx-background-color: #4dabf7; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+            <Button text="Modifier" onAction="#onUpdate"
+                    style="-fx-background-color: #ffa94d; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+            <Button text="Supprimer" onAction="#onDelete"
+                    style="-fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+
+            <Button text="Actualiser" onAction="#onRefresh"
+                    style="-fx-background-color: #a9a9a9; -fx-text-fill: white; -fx-font-size: 14px;
+                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+        </HBox>
+    </VBox>
+
+    <!-- Table (carte blanche) -->
+    <TableView fx:id="venueTable"
+               prefWidth="650"
+               prefHeight="280"
+               style="-fx-background-radius: 15;
+                      -fx-border-radius: 15;
+                      -fx-border-color: #ffffff40;
+                      -fx-border-width: 1;
+                      -fx-background-color: rgba(255,255,255,0.9);">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colName" text="Nom" prefWidth="160"/>
+            <TableColumn fx:id="colAddress" text="Adresse" prefWidth="320"/>
+            <TableColumn fx:id="colCapacity" text="Capacité" prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Button text="Retour"
+            prefWidth="300"
+            style="
+                -fx-background-color: #ff6b6b;
+                -fx-text-fill: white;
+                -fx-font-size: 16px;
+                -fx-background-radius: 15;
+                -fx-padding: 12;
+                -fx-cursor: hand;
+                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
+            "
+            onAction="#retourHome"/>
+    <Label fx:id="messageLabel"
+           style="-fx-text-fill: #ff6b6b; -fx-font-size: 12px;"/>
+</VBox>
