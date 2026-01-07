@@ -7,99 +7,162 @@
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.theatreclub.controllers.MembreController"
       alignment="TOP_CENTER"
-      spacing="18"
+      spacing="20"
       prefWidth="900"
       prefHeight="650"
-      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 35;">
+      style="-fx-background-color: linear-gradient(to bottom, #556b2f, #6b8e23);
+             -fx-padding: 35;">
 
     <!-- Titre -->
     <Label text="Gestion des membres"
-           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;
-                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+           style="-fx-font-size: 28px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #f5f5dc;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 6,0,0,3);" />
 
     <!-- Formulaire -->
-    <VBox spacing="12"
-          maxWidth="700"
-          style="-fx-background-color: rgba(255,255,255,0.92);
-                 -fx-background-radius: 18;
-                 -fx-padding: 18;
-                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10,0,0,4);">
+    <VBox spacing="15"
+          maxWidth="720"
+          style="-fx-background-color: rgba(245,245,220,0.95);
+                 -fx-background-radius: 22;
+                 -fx-padding: 22;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 12,0,0,5);">
 
-        <GridPane hgap="12" vgap="12">
-            <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <GridPane hgap="15" vgap="15">
+
+            <Label text="Nom :"
+                   GridPane.rowIndex="0" GridPane.columnIndex="0"
+                   style="-fx-text-fill: #2f3e1f; -fx-font-weight: bold;"/>
+
             <TextField fx:id="nomField" promptText="Nom complet"
-                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       style="-fx-background-radius: 15;
+                              -fx-border-radius: 15;
+                              -fx-padding: 12;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"/>
 
-            <Label text="Rôle :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="Rôle :"
+                   GridPane.rowIndex="0" GridPane.columnIndex="2"
+                   style="-fx-text-fill: #2f3e1f; -fx-font-weight: bold;"/>
+
             <TextField fx:id="roleField" promptText="Ex: Acteur, Média..."
-                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"
+                       style="-fx-background-radius: 15;
+                              -fx-border-radius: 15;
+                              -fx-padding: 12;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"/>
 
-            <Label text="Téléphone :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label text="Téléphone :"
+                   GridPane.rowIndex="1" GridPane.columnIndex="0"
+                   style="-fx-text-fill: #2f3e1f; -fx-font-weight: bold;"/>
+
             <TextField fx:id="telephoneField" promptText="06..."
-                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       style="-fx-background-radius: 15;
+                              -fx-border-radius: 15;
+                              -fx-padding: 12;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"/>
 
-            <Label text="Email :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <Label text="Email :"
+                   GridPane.rowIndex="1" GridPane.columnIndex="2"
+                   style="-fx-text-fill: #2f3e1f; -fx-font-weight: bold;"/>
+
             <TextField fx:id="emailField" promptText="exemple@mail.com"
-                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"
+                       style="-fx-background-radius: 15;
+                              -fx-border-radius: 15;
+                              -fx-padding: 12;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"/>
         </GridPane>
 
         <!-- Message -->
         <Label fx:id="messageLabel"
                text=""
-               style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+               style="-fx-font-size: 14px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #b94a48;" />
 
         <!-- Boutons CRUD -->
-        <HBox spacing="12" alignment="CENTER">
-            <Button text="➕Ajouter"
-                    prefWidth="150"
-                    style="-fx-background-color: #4dabf7; -fx-text-fill: white; -fx-font-size: 15px;
-                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+        <HBox spacing="15" alignment="CENTER">
+
+            <Button text="➕ Ajouter"
+                    prefWidth="160"
+                    style="-fx-background-color: #8f9779;
+                           -fx-text-fill: #2f3e1f;
+                           -fx-font-size: 16px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 18;
+                           -fx-padding: 12;
+                           -fx-cursor: hand;"
                     onAction="#onAjouterMembre"/>
 
-            <Button text="✏Modifier"
-                    prefWidth="150"
-                    style="-fx-background-color: #f59f00; -fx-text-fill: white; -fx-font-size: 15px;
-                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+            <Button text="✏ Modifier"
+                    prefWidth="160"
+                    style="-fx-background-color: #6b8e23;
+                           -fx-text-fill: #f5f5dc;
+                           -fx-font-size: 16px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 18;
+                           -fx-padding: 12;
+                           -fx-cursor: hand;"
                     onAction="#onModifierMembre"/>
 
-            <Button text="🗑Supprimer"
-                    prefWidth="150"
-                    style="-fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-size: 15px;
-                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+            <Button text="🗑 Supprimer"
+                    prefWidth="160"
+                    style="-fx-background-color: #3b4a28;
+                           -fx-text-fill: #f5f5dc;
+                           -fx-font-size: 16px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 18;
+                           -fx-padding: 12;
+                           -fx-cursor: hand;"
                     onAction="#onSupprimerMembre"/>
 
-            <Button text="🔄Actualiser"
-                    prefWidth="150"
-                    style="-fx-background-color: #748ffc; -fx-text-fill: white; -fx-font-size: 15px;
-                           -fx-background-radius: 15; -fx-padding: 10; -fx-cursor: hand;"
+            <Button text="🔄 Actualiser"
+                    prefWidth="160"
+                    style="-fx-background-color: #a9b39c;
+                           -fx-text-fill: #2f3e1f;
+                           -fx-font-size: 16px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 18;
+                           -fx-padding: 12;
+                           -fx-cursor: hand;"
                     onAction="#onRefresh"/>
         </HBox>
     </VBox>
 
     <!-- Table -->
     <TableView fx:id="tableMembres"
-               prefWidth="820"
-               prefHeight="330"
-               style="-fx-background-radius: 15;
-                      -fx-border-radius: 15;
-                      -fx-border-color: #ffffff40;
+               prefWidth="840"
+               prefHeight="340"
+               style="-fx-background-radius: 18;
+                      -fx-border-radius: 18;
+                      -fx-border-color: #8f9779;
                       -fx-border-width: 1;
-                      -fx-background-color: rgba(255,255,255,0.9);">
+                      -fx-background-color: rgba(245,245,220,0.98);">
 
         <columns>
-            <TableColumn text="Nom" fx:id="nomCol" prefWidth="200"/>
-            <TableColumn text="Rôle" fx:id="roleCol" prefWidth="170"/>
-            <TableColumn text="Téléphone" fx:id="telCol" prefWidth="170"/>
-            <TableColumn text="Email" fx:id="emailCol" prefWidth="280"/>
+            <TableColumn text="Nom" fx:id="nomCol" prefWidth="220"/>
+            <TableColumn text="Rôle" fx:id="roleCol" prefWidth="180"/>
+            <TableColumn text="Téléphone" fx:id="telCol" prefWidth="180"/>
+            <TableColumn text="Email" fx:id="emailCol" prefWidth="260"/>
         </columns>
     </TableView>
 
-    <!-- Retour -->
+    <!-- Bouton Retour -->
     <Button text="Retour"
             prefWidth="300"
-            style="-fx-background-color: #a9a9a9; -fx-text-fill: white; -fx-font-size: 16px;
-                   -fx-background-radius: 15; -fx-padding: 12; -fx-cursor: hand;
-                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);"
+            style="-fx-background-color: #3b4a28;
+                   -fx-text-fill: #f5f5dc;
+                   -fx-font-size: 16px;
+                   -fx-font-weight: bold;
+                   -fx-background-radius: 18;
+                   -fx-padding: 12;
+                   -fx-cursor: hand;"
             onAction="#retourHome"/>
 
 </VBox>

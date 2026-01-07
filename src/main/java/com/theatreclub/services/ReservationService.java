@@ -10,13 +10,11 @@ public class ReservationService {
 
     private final ReservationDao reservationDao = new ReservationDaoImpl();
 
-    // ➕ Ajouter une réservation
     public void addReservation(Reservation r) {
         validate(r);
         reservationDao.save(r);
     }
 
-    // ✏️ Modifier une réservation
     public void editReservation(Reservation r) {
         if (r.getId() <= 0) {
             throw new IllegalArgumentException("ID de réservation invalide");
@@ -25,7 +23,6 @@ public class ReservationService {
         reservationDao.update(r);
     }
 
-    // ❌ Supprimer une réservation
     public void deleteReservation(int id) {
         if (id <= 0) {
             throw new IllegalArgumentException("ID invalide");
@@ -33,12 +30,10 @@ public class ReservationService {
         reservationDao.delete(id);
     }
 
-    // 📋 Liste des réservations
     public List<Reservation> getAll() {
         return reservationDao.findAll();
     }
 
-    // 🔒 Validation commune
     private void validate(Reservation r) {
         if (r.getEventId() <= 0) {
             throw new IllegalArgumentException("Événement invalide");

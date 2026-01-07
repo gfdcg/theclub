@@ -1,73 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.theatreclub.controllers.EventController"
       alignment="TOP_CENTER"
-      spacing="15"
+      spacing="20"
       prefWidth="900"
-      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 30;">
+      style="-fx-background-color: linear-gradient(to bottom, #556b2f, #6b8e23);
+             -fx-padding: 30;">
 
+    <!-- Titre -->
     <Label text="Gestion des événements"
-           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;
-                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+           style="-fx-font-size: 26px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #f5f5dc;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 5,0,0,2);" />
 
     <!-- Message -->
     <Label fx:id="messageLabel"
-           text=""
-           style="-fx-text-fill: white; -fx-font-size: 14px;" />
+           style="-fx-text-fill: #ffe0a3;
+                  -fx-font-size: 13px;" />
 
-    <!-- Form -->
-    <VBox spacing="10" prefWidth="850"
-          style="-fx-background-color: rgba(255,255,255,0.10); -fx-background-radius: 15; -fx-padding: 15;">
-        <GridPane hgap="10" vgap="10">
-            <Label text="Titre :" style="-fx-text-fill: white;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="titleField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <!-- Carte Formulaire -->
+    <VBox spacing="15"
+          prefWidth="850"
+          style="-fx-background-color: rgba(245,245,220,0.95);
+                 -fx-background-radius: 20;
+                 -fx-padding: 22;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 10,0,0,4);">
 
-            <Label text="Date :" style="-fx-text-fill: white;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <DatePicker fx:id="datePicker" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <GridPane hgap="15" vgap="15">
 
-            <Label text="Heure (HH:MM) :" style="-fx-text-fill: white;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="timeField" promptText="20:30" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Titre"
+                   style="-fx-text-fill: #2f3e1f;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
 
-            <Label text="Lieu :" style="-fx-text-fill: white;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <ComboBox fx:id="venueCombo" prefWidth="260" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <TextField fx:id="titleField"
+                       prefWidth="260"
+                       style="-fx-background-radius: 14;
+                              -fx-border-radius: 14;
+                              -fx-padding: 10;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-            <Label text="Prix :" style="-fx-text-fill: white;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-            <TextField fx:id="priceField" promptText="0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <Label text="Date"
+                   style="-fx-text-fill: #2f3e1f;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+            <DatePicker fx:id="datePicker"
+                        prefWidth="260"
+                        style="-fx-background-radius: 14;"
+                        GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Heure"
+                   style="-fx-text-fill: #2f3e1f;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+            <TextField fx:id="timeField"
+                       promptText="20:30"
+                       prefWidth="260"
+                       style="-fx-background-radius: 14;
+                              -fx-border-radius: 14;
+                              -fx-padding: 10;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Lieu"
+                   style="-fx-text-fill: #2f3e1f;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+            <ComboBox fx:id="venueCombo"
+                      prefWidth="260"
+                      style="-fx-background-radius: 14;"
+                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Prix"
+                   style="-fx-text-fill: #2f3e1f;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+
+            <TextField fx:id="priceField"
+                       promptText="0"
+                       prefWidth="260"
+                       style="-fx-background-radius: 14;
+                              -fx-border-radius: 14;
+                              -fx-padding: 10;
+                              -fx-background-color: #ffffff;
+                              -fx-border-color: #8f9779;"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
         </GridPane>
 
-        <HBox spacing="10">
-            <Button text="Ajouter" onAction="#onAdd"
-                    style="-fx-background-color: #4dabf7; -fx-text-fill: white; -fx-font-size: 14px;
-                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
-                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
-            <Button text="Modifier" onAction="#onUpdate"
-                    style="-fx-background-color: #ffa94d; -fx-text-fill: white; -fx-font-size: 14px;
-                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
-                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+        <!-- Boutons -->
+        <HBox spacing="12" alignment="CENTER_RIGHT">
 
-            <Button text="Supprimer" onAction="#onDelete"
-                    style="-fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-size: 14px;
-                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
-                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
-            <Button text="Actualiser" onAction="#onRefresh"
-                    style="-fx-background-color: #a9a9a9; -fx-text-fill: white; -fx-font-size: 14px;
-                           -fx-background-radius: 15; -fx-padding: 10 18; -fx-cursor: hand;
-                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
-            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Ajouter"
+                    onAction="#onAdd"
+                    style="-fx-background-color: #8f9779;
+                           -fx-text-fill: #2f3e1f;
+                           -fx-font-size: 14;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 15;
+                           -fx-padding: 10 20;
+                           -fx-cursor: hand;" />
 
+            <Button text="Modifier"
+                    onAction="#onUpdate"
+                    style="-fx-background-color: #6b8e23;
+                           -fx-text-fill: #f5f5dc;
+                           -fx-font-size: 14;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 15;
+                           -fx-padding: 10 20;
+                           -fx-cursor: hand;" />
+
+            <Button text="Supprimer"
+                    onAction="#onDelete"
+                    style="-fx-background-color: #3b4a28;
+                           -fx-text-fill: #f5f5dc;
+                           -fx-font-size: 14;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 15;
+                           -fx-padding: 10 20;
+                           -fx-cursor: hand;" />
+
+            <Button text="Actualiser"
+                    onAction="#onRefresh"
+                    style="-fx-background-color: #a9b39c;
+                           -fx-text-fill: #2f3e1f;
+                           -fx-font-size: 14;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 15;
+                           -fx-padding: 10 20;
+                           -fx-cursor: hand;" />
         </HBox>
     </VBox>
 
     <!-- Table -->
-    <TableView fx:id="eventTable" prefWidth="850" prefHeight="350"
-               style="-fx-background-radius: 15; -fx-border-radius: 15;
-                      -fx-border-color: #ffffff40; -fx-border-width: 1;
-                      -fx-background-color: rgba(255,255,255,0.9);">
+    <TableView fx:id="eventTable"
+               prefWidth="850"
+               prefHeight="340"
+               style="-fx-background-radius: 18;
+                      -fx-border-radius: 18;
+                      -fx-border-color: #8f9779;
+                      -fx-border-width: 1;
+                      -fx-background-color: rgba(245,245,220,0.98);">
 
         <columns>
             <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
@@ -78,8 +152,17 @@
             <TableColumn fx:id="colPrice" text="Prix" prefWidth="80"/>
         </columns>
     </TableView>
+
+    <!-- Retour -->
     <Button text="Retour"
             prefWidth="300"
             onAction="#retourHome"
-            style="-fx-background-color:#ff6b6b;-fx-text-fill:white;-fx-font-size:16;-fx-background-radius:15;-fx-padding:12;"/>
+            style="-fx-background-color: #3b4a28;
+                   -fx-text-fill: #f5f5dc;
+                   -fx-font-size: 16;
+                   -fx-font-weight: bold;
+                   -fx-background-radius: 16;
+                   -fx-padding: 12;
+                   -fx-cursor: hand;" />
+
 </VBox>

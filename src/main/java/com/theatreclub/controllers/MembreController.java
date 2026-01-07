@@ -55,7 +55,6 @@ public class MembreController {
         tableMembres.getSelectionModel().clearSelection();
     }
 
-    // ✅ AJOUT
     @FXML
     public void onAjouterMembre() {
         try {
@@ -79,7 +78,6 @@ public class MembreController {
         }
     }
 
-    // ✅ MODIFIER (il faut sélectionner une ligne)
     @FXML
     public void onModifierMembre() {
         try {
@@ -107,7 +105,6 @@ public class MembreController {
         }
     }
 
-    // ✅ SUPPRIMER
     @FXML
     public void onSupprimerMembre() {
         try {

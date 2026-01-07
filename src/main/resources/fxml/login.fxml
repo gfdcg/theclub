@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -8,51 +7,53 @@
       alignment="CENTER"
       spacing="20"
       prefWidth="380"
-      style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298); -fx-padding: 40;">
+      style="-fx-background-color: linear-gradient(to bottom, #556b2f, #6b8e23);
+             -fx-padding: 40;">
 
     <Label text="Club Management"
-           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);" />
+           style="-fx-font-size: 28px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #f5f5dc;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 6,0,0,2);"/>
 
     <Label text="Login to your account"
-           style="-fx-font-size: 14px; -fx-text-fill: #f0f0f0;"/>
+           style="-fx-font-size: 14px;
+                  -fx-text-fill: #eaeacd;"/>
 
     <TextField fx:id="usernameField"
                promptText="Username"
                prefWidth="300"
-               style="
-                   -fx-background-radius: 15;
-                   -fx-border-radius: 15;
-                   -fx-padding: 12;
-                   -fx-background-color: rgba(255,255,255,0.9);
-                   -fx-border-color: #ffffff40;
-                   -fx-border-width: 1;
-               "/>
+               style="-fx-background-radius: 15;
+                      -fx-border-radius: 15;
+                      -fx-padding: 12;
+                      -fx-background-color: rgba(245,245,220,0.95);
+                      -fx-border-color: #8f9779;
+                      -fx-border-width: 1;"/>
 
     <PasswordField fx:id="passwordField"
                    promptText="Password"
                    prefWidth="300"
-                   style="
-                       -fx-background-radius: 15;
-                       -fx-border-radius: 15;
-                       -fx-padding: 12;
-                       -fx-background-color: rgba(255,255,255,0.9);
-                       -fx-border-color: #ffffff40;
-                       -fx-border-width: 1;
-                   "/>
+                   style="-fx-background-radius: 15;
+                          -fx-border-radius: 15;
+                          -fx-padding: 12;
+                          -fx-background-color: rgba(245,245,220,0.95);
+                          -fx-border-color: #8f9779;
+                          -fx-border-width: 1;"/>
 
     <Button text="Login"
             prefWidth="300"
-            style="
-                -fx-background-color: #ff6b6b;
-                -fx-text-fill: white;
-                -fx-font-size: 16px;
-                -fx-background-radius: 15;
-                -fx-padding: 12;
-                -fx-cursor: hand;
-                -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4,0,0,2);
-            "
+            style="-fx-background-color: #8f9779;
+                   -fx-text-fill: #2f3e1f;
+                   -fx-font-size: 16px;
+                   -fx-font-weight: bold;
+                   -fx-background-radius: 15;
+                   -fx-padding: 12;
+                   -fx-cursor: hand;
+                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4,0,0,2);"
             onAction="#onLogin"/>
 
     <Label fx:id="errorLabel"
-           style="-fx-text-fill: #ff6b6b; -fx-font-size: 12px;"/>
+           style="-fx-text-fill: #d9534f;
+                  -fx-font-size: 12px;"/>
+
 </VBox>

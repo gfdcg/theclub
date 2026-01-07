@@ -10,7 +10,6 @@ public class VenueService {
 
     private final VenueDao venueDao = new VenueDaoImpl();
 
-    // ➕ AJOUT
     public boolean addVenue(Venue v) {
         if (v.getName() == null || v.getName().trim().isEmpty()) {
             return false;
@@ -23,7 +22,6 @@ public class VenueService {
         return true;
     }
 
-    // ✏️ MODIFICATION
     public boolean editVenue(Venue v) {
         if (v.getId() <= 0) return false;
         if (v.getName() == null || v.getName().trim().isEmpty()) {
@@ -37,7 +35,7 @@ public class VenueService {
         return true;
     }
 
-    // 🗑️ SUPPRESSION
+
     public boolean deleteVenue(int id) {
         if (id <= 0) return false;
 
@@ -45,7 +43,7 @@ public class VenueService {
         return true;
     }
 
-    // 📋 LISTE
+
     public List<Venue> getAllVenues() {
         return venueDao.findAll();
     }
